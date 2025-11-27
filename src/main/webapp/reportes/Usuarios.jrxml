@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5ff8683f-3432-4744-a1ab-fa0569ae1726">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[Select * from usuarios where idusuario=$P{idusuario};]]>
+	</queryString>
+	<field name="idusuario" class="java.lang.Integer"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="ci" class="java.lang.String"/>
+	<field name="clave" class="java.lang.String"/>
+	<field name="estado" class="java.lang.String"/>
+	<field name="idrol" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="46" splitType="Stretch">
+			<staticText>
+				<reportElement x="116" y="0" width="297" height="36" uuid="d6ebb1fb-e440-4121-9dda-d90a353ee3cd"/>
+				<textElement>
+					<font size="28"/>
+				</textElement>
+				<text><![CDATA[DETALLE USUARIOS]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="19" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="45" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="2" width="54" height="20" uuid="8dae1988-5c18-411e-9d9a-32d33177ffc6"/>
+				<text><![CDATA[CODIGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="108" y="2" width="100" height="20" uuid="49e5d1e5-4e6d-40f9-970e-07238c766df8"/>
+				<text><![CDATA[NOMBRE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="252" y="2" width="70" height="20" uuid="44e77fda-b9eb-4cad-86ae-a81e330b4ab6"/>
+				<text><![CDATA[CI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="355" y="2" width="58" height="20" uuid="1624f37b-fb05-4883-99c5-e782783c8d2f"/>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="455" y="2" width="45" height="20" uuid="f84a9f8f-35d1-4efb-961f-5628fc0edf5e"/>
+				<text><![CDATA[ROL]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="46" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="9" width="69" height="20" uuid="e6a1978b-037b-4185-bfaa-4ad8c8798f5b"/>
+				<textFieldExpression><![CDATA[$F{idusuario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="108" y="9" width="100" height="20" uuid="3a27449f-0f99-4976-ab8f-3605151d4d58"/>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="252" y="7" width="70" height="20" uuid="a26ac06f-dabb-4f30-8a1c-e72bcd1d63c5"/>
+				<textFieldExpression><![CDATA[$F{ci}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="355" y="9" width="58" height="20" uuid="3e09859d-3d6b-4815-9841-27c26f5bd7f3"/>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="455" y="9" width="45" height="20" uuid="0a95075f-da42-479e-9e5d-ec6e232ca516"/>
+				<textFieldExpression><![CDATA[$F{idrol}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="80a43310-6915-4b54-8b8b-c26d9bc0d6f4">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="idproducto" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[Select * from productos where idproducto=$P{idproducto};]]>
+	</queryString>
+	<field name="idproducto" class="java.lang.Integer"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="precio_compra" class="java.lang.Integer"/>
+	<field name="precio_venta" class="java.lang.Integer"/>
+	<field name="stock" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="47" splitType="Stretch">
+			<staticText>
+				<reportElement x="100" y="0" width="368" height="40" uuid="99188dd0-c0b7-431e-a011-13cf37427fe0"/>
+				<textElement>
+					<font size="28"/>
+				</textElement>
+				<text><![CDATA[DETALLE DE PRODUCTO]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="18" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="24" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="2" width="44" height="20" uuid="009ade15-9e60-4551-918a-908a4978a34a"/>
+				<text><![CDATA[CODIGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="2" width="52" height="20" uuid="a87d0676-846b-4586-9f7c-1607ae12b15d"/>
+				<text><![CDATA[NOMBRE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="158" y="2" width="75" height="20" uuid="6e54277a-3f59-4006-850f-c27c4e077f19"/>
+				<text><![CDATA[DESCRICCION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="264" y="2" width="88" height="20" uuid="fafb815c-47f4-4f22-b28b-4923128e32d0"/>
+				<text><![CDATA[PRECIO COMPRA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="375" y="2" width="79" height="20" uuid="19c3e58e-5d8a-4893-8438-fcaa21e47926"/>
+				<text><![CDATA[PRECIO VENTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="493" y="0" width="51" height="20" uuid="c34da5d0-cc4a-4d09-b20e-159797e9bd86"/>
+				<text><![CDATA[STOCK]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="5" width="44" height="20" uuid="704108a6-236f-4eb3-9abb-21c5f6d8b927"/>
+				<textFieldExpression><![CDATA[$F{idproducto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="5" width="52" height="20" uuid="4b673f5c-c33a-4be4-ba74-773ca0fca502"/>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="158" y="5" width="75" height="20" uuid="c218d422-5f88-4662-9457-401f0709ed13"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="264" y="5" width="88" height="20" uuid="4ab3fced-42b9-41ca-9f9f-2f473bfdb894"/>
+				<textFieldExpression><![CDATA[$F{precio_compra}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="375" y="5" width="79" height="20" uuid="090ab960-d246-4622-a89a-29f79cbb5185"/>
+				<textFieldExpression><![CDATA[$F{precio_venta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="493" y="5" width="51" height="20" uuid="dfe0a6dc-b4d3-45b9-b67e-d71b8383939e"/>
+				<textFieldExpression><![CDATA[$F{stock}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

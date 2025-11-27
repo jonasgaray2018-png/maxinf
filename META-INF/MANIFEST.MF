@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Created-By: Apache Maven 3.9.1
+Built-By: Win
+Build-Jdk: 21.0.1
+

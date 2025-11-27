@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="5" bottomMargin="4" uuid="6341378f-b8c3-4ae4-a9ab-3805e90dc0cd">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="log" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT d.iddetalle_venta, d.idventa, d.cantidad, d.precio,d.cantidad*d.precio as subtotal,
+                        p.nombre, p.descripcion, v.idventa
+                 FROM detalle_venta d
+                 JOIN productos p ON d.idproducto = p.idproducto
+                 JOIN ventas v ON d.idventa = v.idventa
+                 where v.idventa= $P{log};]]>
+	</queryString>
+	<field name="iddetalle_venta" class="java.lang.Integer"/>
+	<field name="idventa" class="java.lang.Integer"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.String"/>
+	<field name="precio" class="java.lang.String"/>
+	<field name="subtotal" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<detail>
+		<band height="42" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="79" height="20" uuid="1e1f411c-9d3b-4a45-bb6f-8a51cdc3baa9"/>
+				<textFieldExpression><![CDATA[$F{iddetalle_venta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="2" width="228" height="20" uuid="fa012253-4370-4067-a49e-01b7e3441f6f"/>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="16" width="228" height="20" uuid="294d729b-fce0-4add-a599-f04bc7d3df21"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="318" y="2" width="36" height="20" uuid="384a4f5b-04f8-4cac-a944-f2b82e64927a"/>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="347" y="2" width="92" height="20" uuid="2cb59b9f-c83b-453b-9bd3-6dcac3c13590"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="437" y="2" width="92" height="20" uuid="c1e1c6df-0f28-4888-9f62-b09978374241"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

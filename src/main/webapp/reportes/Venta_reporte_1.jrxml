@@ -1,0 +1,85 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="null" language="groovy" pageWidth="595" pageHeight="842" whenNoDataType="NoPages" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f0e66d41-6830-4916-a14f-6a99f777e2ef">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="log" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[8]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" forPrompting="false" class="java.lang.String">
+		<defaultValueExpression><![CDATA["D:\\Documentos\\Documents\\Vsgto 1° Garay\\proyectoexamen\\src\\main\\webapp\\reportes\\"]]></defaultValueExpression>
+	</parameter>
+	<query language="sql"><![CDATA[SELECT v.*, c.nombre, c.ci
+FROM ventas v
+JOIN clientes c ON v.idcliente = c.idcliente
+WHERE idventa = CAST($P{log} AS INTEGER) and v.estado != 'Cancelado';]]></query>
+	<field name="idventa" class="java.lang.Integer"/>
+	<field name="fecha" class="java.sql.Date"/>
+	<field name="idcliente" class="java.lang.Integer"/>
+	<field name="total" class="java.lang.Integer"/>
+	<field name="estado" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="ci" class="java.lang.String"/>
+	<background splitType="Stretch"/>
+	<title splitType="Stretch"/>
+	<pageHeader height="59" splitType="Stretch">
+		<element kind="staticText" uuid="ac7a0e71-bbda-4790-bc2a-d70550c703d2" x="200" y="20" width="183" height="20" fontName="Times New Roman" fontSize="14.0" bold="true">
+			<text><![CDATA[REPORTE DE VENTAS]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="16" splitType="Stretch"/>
+	<detail>
+		<band height="189" splitType="Stretch">
+			<element kind="textField" uuid="c6f93a16-f467-4803-81a4-97f3f7fdad29" x="100" y="0" width="79" height="20">
+				<expression><![CDATA[$F{idventa}]]></expression>
+			</element>
+			<element kind="textField" uuid="b5d61ead-1879-46c5-9dd4-6d471567c4e9" x="477" y="0" width="78" height="20">
+				<expression><![CDATA[$F{fecha}]]></expression>
+			</element>
+			<element kind="textField" uuid="c5058b01-a99c-4641-a3cd-c0af960773b9" x="96" y="25" width="220" height="20">
+				<expression><![CDATA[$F{nombre}]]></expression>
+			</element>
+			<element kind="textField" uuid="eee35275-d146-422b-b416-6a73e00463fb" x="290" y="0" width="100" height="20">
+				<expression><![CDATA[$F{ci}]]></expression>
+			</element>
+			<element kind="textField" uuid="e0e70e06-6071-4bcf-8c16-d00f600eb722" x="440" y="30" width="100" height="20">
+				<expression><![CDATA[$F{estado}]]></expression>
+			</element>
+			<element kind="staticText" uuid="92388f4f-8dc0-4c46-ad13-7279f4c7b6d3" x="20" y="80" width="300" height="20" fontName="Times New Roman" fontSize="12.0" bold="true">
+				<text><![CDATA[DETALLE DE PRODUCTOS VENDIDOS]]></text>
+			</element>
+			<element kind="subreport" uuid="2451bf02-68e4-4ef0-a908-cde2010e4e79" x="-1" y="103" width="555" height="86">
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<expression><![CDATA["./detalle_venta.jasper"]]></expression>
+				<parameter name="log">
+					<expression><![CDATA[$P{log}]]></expression>
+				</parameter>
+			</element>
+			<element kind="staticText" uuid="e409404c-665c-4294-9b0a-4265912cefa7" x="20" y="26" width="100" height="20" fontName="Times New Roman" fontSize="12.0" bold="true">
+				<text><![CDATA[NOMBRE]]></text>
+			</element>
+			<element kind="staticText" uuid="6244b7ec-edf5-4447-954e-00ff2621f020" x="20" y="-1" width="79" height="20" fontName="Times New Roman" fontSize="12.0" bold="true">
+				<text><![CDATA[CODIGO]]></text>
+			</element>
+			<element kind="staticText" uuid="25692e96-4b67-4b29-8512-054824d402d3" x="220" y="0" width="100" height="20" fontName="Times New Roman" fontSize="12.0" bold="true">
+				<text><![CDATA[CEDULA]]></text>
+			</element>
+			<element kind="staticText" uuid="687ac881-a0ab-4bed-8b9b-fd36acc43b8f" x="340" y="30" width="80" height="20" fontName="Times New Roman" fontSize="12.0" bold="true">
+				<text><![CDATA[ESTADO]]></text>
+			</element>
+			<element kind="staticText" uuid="bb3698ea-49f3-4713-9524-d1ffb0472933" x="407" y="0" width="78" height="20" fontName="Times New Roman" fontSize="12.0" bold="true">
+				<text><![CDATA[FECHA]]></text>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch">
+		<element kind="textField" uuid="b4bbf5c3-e1df-429a-af06-e8637ddce23e" x="420" y="12" width="77" height="20">
+			<expression><![CDATA[$F{total}]]></expression>
+		</element>
+		<element kind="staticText" uuid="3cd39f01-3a6f-424b-9c90-dafc9a988132" x="330" y="12" width="77" height="20" fontName="Times New Roman" fontSize="12.0" bold="true">
+			<text><![CDATA[TOTAL]]></text>
+		</element>
+	</summary>
+</jasperReport>
